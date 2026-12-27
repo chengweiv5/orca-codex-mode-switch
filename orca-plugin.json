@@ -1,0 +1,63 @@
+{
+  "manifestVersion": 2,
+  "id": "codex-mode-switch",
+  "name": "Codex 模式切换",
+  "version": "0.3.0",
+  "description": "在 ChatGPT Plus、Ark Agent Plan 和 Fakemodel 之间切换 Codex 模型源与默认模型。",
+  "engines": {
+    "orca": ">=1.4.323"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "main.mjs",
+  "contributes": {
+    "commands": [
+      {
+        "id": "useChatgpt",
+        "title": "切到 ChatGPT Plus"
+      },
+      {
+        "id": "useArk",
+        "title": "切到 Ark Agent Plan"
+      },
+      {
+        "id": "useFakemodel",
+        "title": "切到 Fakemodel"
+      },
+      {
+        "id": "cycle",
+        "title": "循环切换 Codex 模型源"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "mode-chatgpt",
+        "text": "ChatGPT Plus",
+        "icon": "bot",
+        "tone": "neutral",
+        "tooltip": "点击切到 ChatGPT Plus",
+        "alignment": "right",
+        "command": "useChatgpt"
+      },
+      {
+        "id": "mode-ark",
+        "text": "Ark Agent Plan",
+        "icon": "plug",
+        "tone": "neutral",
+        "tooltip": "点击切到 Ark Agent Plan",
+        "alignment": "right",
+        "command": "useArk"
+      },
+      {
+        "id": "mode-fakemodel",
+        "text": "Fakemodel",
+        "icon": "star",
+        "tone": "neutral",
+        "tooltip": "点击切到 Fakemodel",
+        "alignment": "right",
+        "command": "useFakemodel"
+      }
+    ]
+  },
+  "capabilities": []
+}
