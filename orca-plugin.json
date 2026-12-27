@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "codex-mode-switch",
   "name": "Codex 模式切换",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "切换本机 Codex 模型源与默认模型，不影响 devbox Pi。",
   "engines": {
     "orca": ">=1.4.323"

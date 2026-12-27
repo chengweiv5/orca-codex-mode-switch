@@ -82,13 +82,16 @@ function switchResultMessage(result, sync) {
   const suffix = result.changed
     ? `已切到 ${result.label}`
     : `当前已是 ${result.label}`
+  const effortSuffix = result.effort
+    ? `（思考强度 ${result.effort}）`
+    : ''
   if (sync.defaultModelError) {
     return `${suffix}，但 Orca 默认模型同步失败：${sync.defaultModelError}。可再点一次当前按钮重试。`
   }
   if (!sync.catalogRefreshed) {
-    return `${suffix}，默认模型已设为 ${result.model}，但模型列表刷新失败；可再点一次当前按钮重试。`
+    return `${suffix}，默认模型已设为 ${result.model}${effortSuffix}，但模型列表刷新失败；可再点一次当前按钮重试。`
   }
-  return `${suffix}，默认模型已设为 ${result.model}。仅本机 Codex 新会话生效，不影响 devbox Pi。`
+  return `${suffix}，默认模型已设为 ${result.model}${effortSuffix}。仅本机 Codex 新会话生效，不影响 devbox Pi。`
 }
 
 async function finishSwitch(orca, result) {
@@ -96,8 +99,12 @@ async function finishSwitch(orca, result) {
   const catalogRefreshed = await refreshOrcaModelCatalog(orca)
   let defaultModelError = null
   try {
-    await syncOrcaDefaultModel(result.model)
-    orca.log(`Synced Orca default model to ${result.model}`)
+    await syncOrcaDefaultModel(result.model, {
+      effort: result.effort || undefined,
+    })
+    orca.log(
+      `Synced Orca default model to ${result.model}${result.effort ? ` (${result.effort})` : ''}`,
+    )
   } catch (error) {
     defaultModelError = error instanceof Error ? error.message : String(error)
     orca.log(`Orca default model sync failed: ${defaultModelError}`)

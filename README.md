@@ -18,12 +18,13 @@
   `model_catalog_json`。
 - Orca 本机 Codex 新对话的默认模型 `nativeChatSessionOptions.codex.interactive.model`。
 
-其余配置和每个模型的 reasoning 设置保持不变。每个 profile 的默认模型保存在
-`~/.codex/orca-codex-mode.json` 的 `modes.<profile>.model`，当前分别是：
+三个 profile 的默认模型和思考强度会在切换时同步到 Orca。每个 profile 的默认模型
+保存在 `~/.codex/orca-codex-mode.json` 的 `modes.<profile>.model`，默认思考强度保存在
+`modes.<profile>.effort`，当前分别是：
 
-- `chatgpt`：`gpt-6.3-astra`
-- `ark`：`deepseek-v4.1-flash-1214`
-- `fakemodel`：`gpt-high`
+- `chatgpt`：`gpt-6.3-astra`，思考强度 `medium`
+- `ark`：`deepseek-v4.1-flash-1214`，思考强度 `max`
+- `fakemodel`：`gpt-high`，思考强度 `xhigh`（该模型最高支持 `xhigh`）
 
 每次切换前会把当前配置备份到 `~/.codex/orca-codex-mode-backups/`。切换后先刷新
 Orca 的模型列表，再同步默认模型；已经打开的对话不会被中断，仅本机 Codex 新会话生效，
