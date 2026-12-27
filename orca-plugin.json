@@ -3,7 +3,7 @@
   "id": "codex-mode-switch",
   "name": "Codex 模式切换",
   "version": "0.3.0",
-  "description": "在 ChatGPT Plus、Ark Agent Plan 和 Fakemodel 之间切换 Codex 模型源与默认模型。",
+  "description": "切换本机 Codex 模型源与默认模型，不影响 devbox Pi。",
   "engines": {
     "orca": ">=1.4.323"
   },
@@ -32,28 +32,28 @@
     "statusBarItems": [
       {
         "id": "mode-chatgpt",
-        "text": "ChatGPT Plus",
+        "text": "本机 Codex · ChatGPT Plus",
         "icon": "bot",
         "tone": "neutral",
-        "tooltip": "点击切到 ChatGPT Plus",
+        "tooltip": "点击切到 本机 Codex · ChatGPT Plus（仅本机 Codex 新会话生效，不影响 devbox Pi）",
         "alignment": "right",
         "command": "useChatgpt"
       },
       {
         "id": "mode-ark",
-        "text": "Ark Agent Plan",
+        "text": "本机 Codex · Ark Agent Plan",
         "icon": "plug",
         "tone": "neutral",
-        "tooltip": "点击切到 Ark Agent Plan",
+        "tooltip": "点击切到 本机 Codex · Ark Agent Plan（仅本机 Codex 新会话生效，不影响 devbox Pi）",
         "alignment": "right",
         "command": "useArk"
       },
       {
         "id": "mode-fakemodel",
-        "text": "Fakemodel",
+        "text": "本机 Codex · Fakemodel",
         "icon": "star",
         "tone": "neutral",
-        "tooltip": "点击切到 Fakemodel",
+        "tooltip": "点击切到 本机 Codex · Fakemodel（仅本机 Codex 新会话生效，不影响 devbox Pi）",
         "alignment": "right",
         "command": "useFakemodel"
       }

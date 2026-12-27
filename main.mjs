@@ -4,9 +4,9 @@ import { cycleMode, getModeStatus, setMode } from './lib/mode.mjs'
 import { syncOrcaDefaultModel } from './lib/orca-sync.mjs'
 
 const STATUS_ITEMS = [
-  { id: 'mode-chatgpt', mode: 'chatgpt', text: 'ChatGPT Plus', icon: 'bot' },
-  { id: 'mode-ark', mode: 'ark', text: 'Ark Agent Plan', icon: 'plug' },
-  { id: 'mode-fakemodel', mode: 'fakemodel', text: 'Fakemodel', icon: 'star' },
+  { id: 'mode-chatgpt', mode: 'chatgpt', text: '本机 Codex · ChatGPT Plus', icon: 'bot' },
+  { id: 'mode-ark', mode: 'ark', text: '本机 Codex · Ark Agent Plan', icon: 'plug' },
+  { id: 'mode-fakemodel', mode: 'fakemodel', text: '本机 Codex · Fakemodel', icon: 'star' },
 ]
 
 const ORCA_CLI =
@@ -22,7 +22,9 @@ async function updateStatusBar(orca) {
       text: item.text,
       icon: item.icon,
       tone: active ? 'success' : 'neutral',
-      tooltip: active ? `当前：${item.text}` : `点击切到 ${item.text}`,
+      tooltip: active
+        ? `当前：${item.text}。仅本机 Codex 新会话生效，不影响 devbox Pi。`
+        : `点击切到 ${item.text}。仅本机 Codex 新会话生效，不影响 devbox Pi。`,
       visible: true,
     })
   }
@@ -86,7 +88,7 @@ function switchResultMessage(result, sync) {
   if (!sync.catalogRefreshed) {
     return `${suffix}，默认模型已设为 ${result.model}，但模型列表刷新失败；可再点一次当前按钮重试。`
   }
-  return `${suffix}，默认模型已设为 ${result.model}。新开 Codex 对话生效。`
+  return `${suffix}，默认模型已设为 ${result.model}。仅本机 Codex 新会话生效，不影响 devbox Pi。`
 }
 
 async function finishSwitch(orca, result) {
